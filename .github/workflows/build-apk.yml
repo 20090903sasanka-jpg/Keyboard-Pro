@@ -46,7 +46,9 @@ jobs:
 
       - name: Add native keyboard + icons
         working-directory: ${{ steps.locate.outputs.dir }}
-        run: python3 scripts/apply_patch.py
+        run: |
+          python3 scripts/apply_patch.py
+          sed -i 's/o\.optString("specialText", keyText)/o.optString("specialText", "")/g; s/o\.optString("toolbarText", keyText)/o.optString("toolbarText", "")/g' android/app/src/main/java/com/sasanka/keyboardpro/Themes.java
 
       - name: Sync web assets
         working-directory: ${{ steps.locate.outputs.dir }}
